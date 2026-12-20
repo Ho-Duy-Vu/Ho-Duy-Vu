@@ -104,7 +104,7 @@
       "pillBorder": "#2E5845",
       "squares": ["#173025", "#1F4D39", "#2F7A56", "#5CB886", "#A5DFBA"],
       "portraitEmpty": "#162E23",
-      "portrait": ["#1C4030", "#275943", "#38785A", "#529A77", "#74BD98", "#A3D9BD", "#D6F0DF"],
+      "portrait": ["#1B3B2D", "#254F3C", "#336B50", "#468968", "#62A984", "#89C6A5", "#BBE3CB"],
       "langPalette": ["#A5DFBA", "#5CB886", "#358A5F", "#246346", "#7DA89A", "#D6E8DB"],
       "shimmer": "#F2F0E8"
     }

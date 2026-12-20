@@ -10,7 +10,7 @@ const PORT = Number(process.env.PORT || 4173);
 
 function buildReadmeHtml(readme, forcedMode) {
   return readme.replace(
-    /<picture>[\s\S]*?<img alt="([^"]*)" src="(profile\/cards\/[^"]+)-dark\.svg" width="([^"]*)"><\/picture>/g,
+    /<picture>[\s\S]*?<img alt="([^"]*)" src="(profile\/cards\/[^"]+)-(?:dark|light)\.svg" width="([^"]*)"><\/picture>/g,
     (_, alt, base, width) => {
       return `<img alt="${alt}" src="/${base}-${forcedMode}.svg" style="width:${width};max-width:100%;height:auto;vertical-align:top;display:inline-block;" />`;
     }

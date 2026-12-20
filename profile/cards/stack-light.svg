@@ -29,13 +29,14 @@
     }
     
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      .sq-pop, .fade-hold, .name-lit, .name-bg, .block-drop, .branch-line, .streak-hi {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;
         transform: none !important;
+        stroke-dashoffset: 0 !important;
       }
-      .shimmer-overlay { opacity: 0 !important; }
+      .shimmer-overlay { animation: none !important; opacity: 0 !important; }
     }
   </style>
   <rect x="0.75" y="0.75" width="1278.5" height="328.5" rx="18" fill="#F4F6F1" stroke="#D2DFD6" stroke-width="1.5"/>

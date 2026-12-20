@@ -84,8 +84,8 @@ async function main() {
     if (!readme.includes(`media="(prefers-color-scheme: light)" srcset="${lightRef}"`)) {
       errors.push(`README.md: missing light <source> for ${base}`);
     }
-    if (!new RegExp(`alt="[^"]+"\\s+src="${darkRef.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(readme)) {
-      errors.push(`README.md: missing non-empty alt attribute for ${base}`);
+    if (!new RegExp(`alt="[^"]+"\\s+src="${lightRef.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(readme)) {
+      errors.push(`README.md: missing non-empty alt attribute with light fallback for ${base}`);
     }
 
     for (const mode of ['light', 'dark']) {
@@ -116,6 +116,17 @@ async function main() {
       }
       if (!svg.includes('@media (prefers-reduced-motion: reduce)')) {
         errors.push(`${fileName}: missing prefers-reduced-motion rule`);
+      }
+      if (/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\*[\s\S]*?transform\s*:\s*none/i.test(svg)) {
+        errors.push(`${fileName}: prefers-reduced-motion uses wildcard transform:none (breaks icon transforms)`);
+      }
+      // Ensure no SVG element has BOTH transform="..." and an animated CSS class on the same tag
+      const tagMatches = svg.matchAll(/<[a-zA-Z][a-zA-Z0-9:-]*\s+[^>]*>/g);
+      for (const m of tagMatches) {
+        const tagStr = m[0];
+        if (/\btransform\s*=/.test(tagStr) && /\bclass\s*=\s*"[^"]*\b(sq-pop|fade-hold|block-drop|name-lit)\b/.test(tagStr)) {
+          errors.push(`${fileName}: element has both SVG transform= and animated class (CSS transform overrides translate): ${tagStr.slice(0, 120)}`);
+        }
       }
     }
   }

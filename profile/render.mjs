@@ -170,9 +170,20 @@ async function loadPortraitGrid(avatarPath) {
       lums.push(0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]);
     }
   }
-  lums.sort((a, b) => a - b);
-  const pMin = lums[Math.floor(lums.length * 0.03)] ?? 0;
-  const pMax = lums[Math.floor(lums.length * 0.98)] ?? 255;
+  const sortedLums = [...lums].sort((a, b) => a - b);
+  const pMin = sortedLums[Math.floor(sortedLums.length * 0.03)] ?? 0;
+  const pMax = sortedLums[Math.floor(sortedLums.length * 0.98)] ?? 255;
+
+  function rankOf(val) {
+    let lo = 0;
+    let hi = sortedLums.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (sortedLums[mid] < val) lo = mid + 1;
+      else hi = mid;
+    }
+    return sortedLums.length > 1 ? lo / (sortedLums.length - 1) : 0.5;
+  }
 
   const cells = [];
   for (let y = 0; y < 40; y++) {
@@ -181,10 +192,13 @@ async function loadPortraitGrid(avatarPath) {
       if (data[idx + 3] <= 110) continue;
       const lum = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
       const norm = Math.max(0, Math.min(1, (lum - pMin) / Math.max(1, pMax - pMin)));
+      const gammaNorm = Math.pow(norm, 1.35);
+      const pctRank = rankOf(lum);
+      const blended = Math.max(0, Math.min(1, 0.5 * pctRank + 0.5 * gammaNorm));
       // lightIdx: 0 (brightest skin) -> 6 (darkest hair/shirt)
       // darkIdx:  6 (brightest skin) -> 0 (darkest hair/shirt)
-      const lightIdx = Math.min(6, Math.floor((1 - norm) * 7));
-      const darkIdx = Math.min(6, Math.floor(norm * 7));
+      const lightIdx = Math.min(6, Math.floor((1 - blended) * 7));
+      const darkIdx = Math.min(6, Math.floor(blended * 7));
       cells.push({ x, y, lightIdx, darkIdx });
     }
   }
@@ -232,13 +246,14 @@ function cardShell({ width, height, theme, title, fontCss, extraCss, body }) {
     }
     ${extraCss || ''}
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      .sq-pop, .fade-hold, .name-lit, .name-bg, .block-drop, .branch-line, .streak-hi {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;
         transform: none !important;
+        stroke-dashoffset: 0 !important;
       }
-      .shimmer-overlay { opacity: 0 !important; }
+      .shimmer-overlay { animation: none !important; opacity: 0 !important; }
     }
   </style>
   <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="18" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.5"/>
@@ -254,16 +269,16 @@ async function renderHeader(config, theme, mode, portraitCells) {
   const cell = 8.4;
   const sq = 6.9;
 
-  // Name 5x7 bitmap on a 35x9 contribution-style background matrix
+  // Name 5x7 bitmap on a tighter, bolder contribution-style background matrix
   const bm = textToBitmap(config.shortName);
-  const cols = Math.max(bm.width + 6, 36);
+  const cols = bm.width + 6;
   const rows = 9;
   const offsetX = Math.floor((cols - bm.width) / 2);
   const offsetY = 1;
   const nameX = 456;
-  const nameY = 112;
-  const nCell = 21.5;
-  const nSq = 17.5;
+  const nameY = 106;
+  const nCell = 23.4;
+  const nSq = 19.2;
 
   const rng = seededRand(mode === 'dark' ? 42 : 43);
   let nameLitRects = '';
@@ -387,11 +402,13 @@ async function renderHeader(config, theme, mode, portraitCells) {
     </g>
 
     <!-- Role & Location -->
-    <text class="fade-hold" x="456" y="344" font-size="17" font-weight="700" fill="${theme.text}" style="animation-delay:0.5s">${escapeXml(config.role)}</text>
-    <g class="fade-hold" transform="translate(456 364)" style="animation-delay:0.65s">
-      <circle cx="7" cy="11" r="5.5" fill="none" stroke="${theme.accent}" stroke-width="1.8"/>
-      <circle cx="7" cy="11" r="1.9" fill="${theme.accent}"/>
-      <text x="22" y="15.5" font-size="14" fill="${theme.secondary}">${escapeXml(config.location)}</text>
+    <text class="fade-hold" x="456" y="342" font-size="17" font-weight="700" fill="${theme.text}" style="animation-delay:0.5s">${escapeXml(config.role)}</text>
+    <g transform="translate(456 366)">
+      <g class="fade-hold" style="animation-delay:0.65s">
+        <circle cx="7" cy="11" r="5.5" fill="none" stroke="${theme.accent}" stroke-width="1.8"/>
+        <circle cx="7" cy="11" r="1.9" fill="${theme.accent}"/>
+        <text x="22" y="15.5" font-size="14" fill="${theme.secondary}">${escapeXml(config.location)}</text>
+      </g>
     </g>
   `;
 
@@ -641,10 +658,12 @@ async function renderLanguages(data, theme) {
     const ly = 114 + idx * 34;
     textSample += `${lang.name}${lang.percent}%`;
     legend += `
-      <g class="fade-hold" transform="translate(298 ${ly})" style="animation-delay:${(0.18 + idx * 0.1).toFixed(2)}s">
-        <rect x="0" y="-12" width="14" height="14" rx="3.5" fill="${color}"/>
-        <text x="24" y="0" font-size="14.5" font-weight="700" fill="${theme.text}">${escapeXml(lang.name)}</text>
-        <text x="286" y="0" text-anchor="end" font-size="14" fill="${theme.secondary}">${lang.percent}%</text>
+      <g transform="translate(298 ${ly})">
+        <g class="fade-hold" style="animation-delay:${(0.18 + idx * 0.1).toFixed(2)}s">
+          <rect x="0" y="-12" width="14" height="14" rx="3.5" fill="${color}"/>
+          <text x="24" y="0" font-size="14.5" font-weight="700" fill="${theme.text}">${escapeXml(lang.name)}</text>
+          <text x="286" y="0" text-anchor="end" font-size="14" fill="${theme.secondary}">${lang.percent}%</text>
+        </g>
       </g>`;
   });
 
@@ -932,7 +951,7 @@ async function renderFooter(config, theme) {
 }
 
 function pictureTag(cardBase, alt, widthAttr) {
-  return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${cardBase}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${cardBase}-light.svg"><img alt="${escapeXml(alt)}" src="profile/cards/${cardBase}-dark.svg" width="${widthAttr}"></picture>`;
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${cardBase}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${cardBase}-light.svg"><img alt="${escapeXml(alt)}" src="profile/cards/${cardBase}-light.svg" width="${widthAttr}"></picture>`;
 }
 
 function generateReadme(config, data) {
