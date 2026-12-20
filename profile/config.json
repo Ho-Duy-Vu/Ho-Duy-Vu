@@ -1,0 +1,112 @@
+{
+  "username": "Ho-Duy-Vu",
+  "shortName": "VU HO",
+  "role": "AI Specialist · Verifiable AI Agents, Document AI & Enterprise Workflows",
+  "location": "Ho Chi Minh City, Vietnam",
+  "avatar": "profile/avatar.png",
+  "about": [
+    {
+      "date": "today",
+      "ref": "HEAD -> main",
+      "message": "feat: enterprise AI Agents, M365/MCP pipelines & AI security @ Chan Hung"
+    },
+    {
+      "date": "this week",
+      "message": "study: verifiable agent harnesses, multimodal OCR & BIM/3D extraction"
+    },
+    {
+      "date": "last month",
+      "message": "ship: HDV AIE SpecFlow v1.6.0 & OCR/RAG benchmarks @ CoverGo"
+    },
+    {
+      "date": "2024",
+      "message": "init: started Computer Vision research @ UIT Lab & applied AI engineering"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "PyTorch", "icon": "pytorch" },
+    { "name": "LangGraph", "icon": "langgraph" },
+    { "name": "FastAPI", "icon": "fastapi" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Qdrant", "icon": "qdrant" },
+    { "name": "Redis", "icon": "redis" },
+    { "name": "MongoDB", "icon": "mongodb" },
+    { "name": "Git", "icon": "git" },
+    { "name": "GitHub Actions", "icon": "githubactions" },
+    { "name": "Claude", "icon": "claude" },
+    { "name": "Gemini", "icon": "googlegemini" },
+    { "name": "MCP", "icon": "modelcontextprotocol" }
+  ],
+  "projects": [
+    {
+      "name": "hdvaie-specflow",
+      "url": "https://github.com/Ho-Duy-Vu/hdvaie-specflow",
+      "description": "Spec-Driven Development CLI, 9-tool MCP server & visual flow dashboard.",
+      "language": "TypeScript",
+      "tags": ["SDD", "MCP", "AI Agents"]
+    },
+    {
+      "name": "ClaimFlow",
+      "url": "https://github.com/Ho-Duy-Vu/ClaimFlow",
+      "description": "4-node LangGraph insurance adjudication & multi-doc Vision OCR platform.",
+      "language": "Python",
+      "tags": ["LangGraph", "Qdrant", "FastAPI"]
+    },
+    {
+      "name": "CODEPROTALK",
+      "url": "https://github.com/Ho-Duy-Vu/CODEPROTALK",
+      "description": "XLM-RoBERTa CV parser, FAISS job matching & Gemini tech interviewer.",
+      "language": "Python",
+      "tags": ["NLP", "FAISS", "Gemini"]
+    },
+    {
+      "name": "hdv-portfolio",
+      "url": "https://github.com/Ho-Duy-Vu/hdv-portfolio",
+      "description": "Bilingual AI Engineer portfolio with interactive demos & AI assistant.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "Tailwind", "AI"]
+    }
+  ],
+  "links": [
+    { "label": "Portfolio", "value": "vuhodev.vercel.app", "url": "https://vuhodev.vercel.app", "icon": "portfolio" },
+    { "label": "GitHub", "value": "@Ho-Duy-Vu", "url": "https://github.com/Ho-Duy-Vu", "icon": "github" },
+    { "label": "LinkedIn", "value": "in/hoduyvu", "url": "https://linkedin.com/in/hoduyvu", "icon": "linkedin" },
+    { "label": "Email", "value": "duyvu11092004", "url": "mailto:duyvu11092004@gmail.com", "icon": "email" }
+  ],
+  "colors": {
+    "light": {
+      "card": "#F4F6F1",
+      "border": "#D2DFD6",
+      "text": "#10251D",
+      "secondary": "#4D695B",
+      "accent": "#1E6B45",
+      "surface": "#EAF0EA",
+      "pillBg": "#E1ECE4",
+      "pillBorder": "#BED4C4",
+      "squares": ["#E6EFE8", "#B7D8C2", "#6CAE85", "#2B7A4E", "#10452A"],
+      "portraitEmpty": "#E6EFE8",
+      "portrait": ["#CBE2D3", "#A1CBB0", "#75B08D", "#4D916A", "#2C6E4B", "#184B32", "#0C2B1C"],
+      "langPalette": ["#10452A", "#2B7A4E", "#529E73", "#82C09B", "#B2D7C0", "#3D6B66"],
+      "shimmer": "#FFFFFF"
+    },
+    "dark": {
+      "card": "#10251D",
+      "border": "#234033",
+      "text": "#F2F0E8",
+      "secondary": "#9BB3A3",
+      "accent": "#A5C6AE",
+      "surface": "#163025",
+      "pillBg": "#1B3A2D",
+      "pillBorder": "#2E5845",
+      "squares": ["#173025", "#1F4D39", "#2F7A56", "#5CB886", "#A5DFBA"],
+      "portraitEmpty": "#162E23",
+      "portrait": ["#1C4030", "#275943", "#38785A", "#529A77", "#74BD98", "#A3D9BD", "#D6F0DF"],
+      "langPalette": ["#A5DFBA", "#5CB886", "#358A5F", "#246346", "#7DA89A", "#D6E8DB"],
+      "shimmer": "#F2F0E8"
+    }
+  }
+}
