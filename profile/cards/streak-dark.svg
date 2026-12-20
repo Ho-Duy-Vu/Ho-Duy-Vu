@@ -38,13 +38,14 @@
     }
   
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      .sq-pop, .fade-hold, .name-lit, .name-bg, .block-drop, .branch-line, .streak-hi {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;
         transform: none !important;
+        stroke-dashoffset: 0 !important;
       }
-      .shimmer-overlay { opacity: 0 !important; }
+      .shimmer-overlay { animation: none !important; opacity: 0 !important; }
     }
   </style>
   <rect x="0.75" y="0.75" width="1278.5" height="278.5" rx="18" fill="#10251D" stroke="#234033" stroke-width="1.5"/>
@@ -78,7 +79,7 @@
     <!-- Metrics column (stacked vertically so date ranges never collide) -->
     <g transform="translate(916 98)">
       <text x="0" y="0" font-size="11.5" font-weight="700" fill="#9BB3A3">TOTAL (PAST YEAR)</text>
-      <text x="0" y="26" font-size="23" font-weight="700" fill="#F2F0E8">140</text>
+      <text x="0" y="26" font-size="23" font-weight="700" fill="#F2F0E8">141</text>
 
       <text x="0" y="60" font-size="11.5" font-weight="700" fill="#9BB3A3">CURRENT STREAK</text>
       <text x="0" y="83" font-size="18" font-weight="700" fill="#A5C6AE">1 days</text>

@@ -29,13 +29,14 @@
     }
     
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      .sq-pop, .fade-hold, .name-lit, .name-bg, .block-drop, .branch-line, .streak-hi {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;
         transform: none !important;
+        stroke-dashoffset: 0 !important;
       }
-      .shimmer-overlay { opacity: 0 !important; }
+      .shimmer-overlay { animation: none !important; opacity: 0 !important; }
     }
   </style>
   <rect x="0.75" y="0.75" width="628.5" height="338.5" rx="18" fill="#F4F6F1" stroke="#D2DFD6" stroke-width="1.5"/>
@@ -45,35 +46,47 @@
     <line x1="34" y1="64" x2="596" y2="64" stroke="#D2DFD6" stroke-width="1"/>
     <rect class="sq-pop" x="44.0" y="86.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.060s"/><rect class="sq-pop" x="65.5" y="86.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.072s"/><rect class="sq-pop" x="87.0" y="86.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.084s"/><rect class="sq-pop" x="108.5" y="86.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.096s"/><rect class="sq-pop" x="130.0" y="86.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.108s"/><rect class="sq-pop" x="151.5" y="86.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.120s"/><rect class="sq-pop" x="173.0" y="86.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.132s"/><rect class="sq-pop" x="194.5" y="86.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.144s"/><rect class="sq-pop" x="216.0" y="86.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.156s"/><rect class="sq-pop" x="237.5" y="86.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.168s"/><rect class="sq-pop" x="44.0" y="107.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.180s"/><rect class="sq-pop" x="65.5" y="107.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.192s"/><rect class="sq-pop" x="87.0" y="107.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.204s"/><rect class="sq-pop" x="108.5" y="107.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.216s"/><rect class="sq-pop" x="130.0" y="107.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.228s"/><rect class="sq-pop" x="151.5" y="107.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.240s"/><rect class="sq-pop" x="173.0" y="107.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.252s"/><rect class="sq-pop" x="194.5" y="107.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.264s"/><rect class="sq-pop" x="216.0" y="107.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.276s"/><rect class="sq-pop" x="237.5" y="107.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.288s"/><rect class="sq-pop" x="44.0" y="129.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.300s"/><rect class="sq-pop" x="65.5" y="129.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.312s"/><rect class="sq-pop" x="87.0" y="129.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.324s"/><rect class="sq-pop" x="108.5" y="129.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.336s"/><rect class="sq-pop" x="130.0" y="129.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.348s"/><rect class="sq-pop" x="151.5" y="129.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.360s"/><rect class="sq-pop" x="173.0" y="129.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.372s"/><rect class="sq-pop" x="194.5" y="129.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.384s"/><rect class="sq-pop" x="216.0" y="129.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.396s"/><rect class="sq-pop" x="237.5" y="129.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.408s"/><rect class="sq-pop" x="44.0" y="150.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.420s"/><rect class="sq-pop" x="65.5" y="150.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.432s"/><rect class="sq-pop" x="87.0" y="150.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.444s"/><rect class="sq-pop" x="108.5" y="150.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.456s"/><rect class="sq-pop" x="130.0" y="150.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.468s"/><rect class="sq-pop" x="151.5" y="150.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.480s"/><rect class="sq-pop" x="173.0" y="150.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.492s"/><rect class="sq-pop" x="194.5" y="150.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.504s"/><rect class="sq-pop" x="216.0" y="150.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.516s"/><rect class="sq-pop" x="237.5" y="150.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.528s"/><rect class="sq-pop" x="44.0" y="172.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.540s"/><rect class="sq-pop" x="65.5" y="172.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.552s"/><rect class="sq-pop" x="87.0" y="172.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.564s"/><rect class="sq-pop" x="108.5" y="172.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.576s"/><rect class="sq-pop" x="130.0" y="172.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.588s"/><rect class="sq-pop" x="151.5" y="172.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.600s"/><rect class="sq-pop" x="173.0" y="172.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.612s"/><rect class="sq-pop" x="194.5" y="172.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.624s"/><rect class="sq-pop" x="216.0" y="172.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.636s"/><rect class="sq-pop" x="237.5" y="172.0" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.648s"/><rect class="sq-pop" x="44.0" y="193.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.660s"/><rect class="sq-pop" x="65.5" y="193.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.672s"/><rect class="sq-pop" x="87.0" y="193.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.684s"/><rect class="sq-pop" x="108.5" y="193.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.696s"/><rect class="sq-pop" x="130.0" y="193.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.708s"/><rect class="sq-pop" x="151.5" y="193.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.720s"/><rect class="sq-pop" x="173.0" y="193.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.732s"/><rect class="sq-pop" x="194.5" y="193.5" width="17.5" height="17.5" rx="3.5" fill="#10452A" style="animation-delay:0.744s"/><rect class="sq-pop" x="216.0" y="193.5" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.756s"/><rect class="sq-pop" x="237.5" y="193.5" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.768s"/><rect class="sq-pop" x="44.0" y="215.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.780s"/><rect class="sq-pop" x="65.5" y="215.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.792s"/><rect class="sq-pop" x="87.0" y="215.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.804s"/><rect class="sq-pop" x="108.5" y="215.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.816s"/><rect class="sq-pop" x="130.0" y="215.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.828s"/><rect class="sq-pop" x="151.5" y="215.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.840s"/><rect class="sq-pop" x="173.0" y="215.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.852s"/><rect class="sq-pop" x="194.5" y="215.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.864s"/><rect class="sq-pop" x="216.0" y="215.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.876s"/><rect class="sq-pop" x="237.5" y="215.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.888s"/><rect class="sq-pop" x="44.0" y="236.5" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.900s"/><rect class="sq-pop" x="65.5" y="236.5" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.912s"/><rect class="sq-pop" x="87.0" y="236.5" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.924s"/><rect class="sq-pop" x="108.5" y="236.5" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.936s"/><rect class="sq-pop" x="130.0" y="236.5" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.948s"/><rect class="sq-pop" x="151.5" y="236.5" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.960s"/><rect class="sq-pop" x="173.0" y="236.5" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.972s"/><rect class="sq-pop" x="194.5" y="236.5" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.984s"/><rect class="sq-pop" x="216.0" y="236.5" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:0.996s"/><rect class="sq-pop" x="237.5" y="236.5" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:1.008s"/><rect class="sq-pop" x="44.0" y="258.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:1.020s"/><rect class="sq-pop" x="65.5" y="258.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:1.032s"/><rect class="sq-pop" x="87.0" y="258.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:1.044s"/><rect class="sq-pop" x="108.5" y="258.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:1.056s"/><rect class="sq-pop" x="130.0" y="258.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:1.068s"/><rect class="sq-pop" x="151.5" y="258.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:1.080s"/><rect class="sq-pop" x="173.0" y="258.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:1.092s"/><rect class="sq-pop" x="194.5" y="258.0" width="17.5" height="17.5" rx="3.5" fill="#2B7A4E" style="animation-delay:1.104s"/><rect class="sq-pop" x="216.0" y="258.0" width="17.5" height="17.5" rx="3.5" fill="#529E73" style="animation-delay:1.116s"/><rect class="sq-pop" x="237.5" y="258.0" width="17.5" height="17.5" rx="3.5" fill="#529E73" style="animation-delay:1.128s"/><rect class="sq-pop" x="44.0" y="279.5" width="17.5" height="17.5" rx="3.5" fill="#529E73" style="animation-delay:1.140s"/><rect class="sq-pop" x="65.5" y="279.5" width="17.5" height="17.5" rx="3.5" fill="#529E73" style="animation-delay:1.152s"/><rect class="sq-pop" x="87.0" y="279.5" width="17.5" height="17.5" rx="3.5" fill="#529E73" style="animation-delay:1.164s"/><rect class="sq-pop" x="108.5" y="279.5" width="17.5" height="17.5" rx="3.5" fill="#82C09B" style="animation-delay:1.176s"/><rect class="sq-pop" x="130.0" y="279.5" width="17.5" height="17.5" rx="3.5" fill="#82C09B" style="animation-delay:1.188s"/><rect class="sq-pop" x="151.5" y="279.5" width="17.5" height="17.5" rx="3.5" fill="#B2D7C0" style="animation-delay:1.200s"/><rect class="sq-pop" x="173.0" y="279.5" width="17.5" height="17.5" rx="3.5" fill="#3D6B66" style="animation-delay:1.212s"/><rect class="sq-pop" x="194.5" y="279.5" width="17.5" height="17.5" rx="3.5" fill="#3D6B66" style="animation-delay:1.224s"/><rect class="sq-pop" x="216.0" y="279.5" width="17.5" height="17.5" rx="3.5" fill="#3D6B66" style="animation-delay:1.236s"/><rect class="sq-pop" x="237.5" y="279.5" width="17.5" height="17.5" rx="3.5" fill="#3D6B66" style="animation-delay:1.248s"/>
     
-      <g class="fade-hold" transform="translate(298 114)" style="animation-delay:0.18s">
-        <rect x="0" y="-12" width="14" height="14" rx="3.5" fill="#10452A"/>
-        <text x="24" y="0" font-size="14.5" font-weight="700" fill="#10251D">Python</text>
-        <text x="286" y="0" text-anchor="end" font-size="14" fill="#4D695B">58%</text>
+      <g transform="translate(298 114)">
+        <g class="fade-hold" style="animation-delay:0.18s">
+          <rect x="0" y="-12" width="14" height="14" rx="3.5" fill="#10452A"/>
+          <text x="24" y="0" font-size="14.5" font-weight="700" fill="#10251D">Python</text>
+          <text x="286" y="0" text-anchor="end" font-size="14" fill="#4D695B">58%</text>
+        </g>
       </g>
-      <g class="fade-hold" transform="translate(298 148)" style="animation-delay:0.28s">
-        <rect x="0" y="-12" width="14" height="14" rx="3.5" fill="#2B7A4E"/>
-        <text x="24" y="0" font-size="14.5" font-weight="700" fill="#10251D">TypeScript</text>
-        <text x="286" y="0" text-anchor="end" font-size="14" fill="#4D695B">30%</text>
+      <g transform="translate(298 148)">
+        <g class="fade-hold" style="animation-delay:0.28s">
+          <rect x="0" y="-12" width="14" height="14" rx="3.5" fill="#2B7A4E"/>
+          <text x="24" y="0" font-size="14.5" font-weight="700" fill="#10251D">TypeScript</text>
+          <text x="286" y="0" text-anchor="end" font-size="14" fill="#4D695B">30%</text>
+        </g>
       </g>
-      <g class="fade-hold" transform="translate(298 182)" style="animation-delay:0.38s">
-        <rect x="0" y="-12" width="14" height="14" rx="3.5" fill="#529E73"/>
-        <text x="24" y="0" font-size="14.5" font-weight="700" fill="#10251D">JavaScript</text>
-        <text x="286" y="0" text-anchor="end" font-size="14" fill="#4D695B">5%</text>
+      <g transform="translate(298 182)">
+        <g class="fade-hold" style="animation-delay:0.38s">
+          <rect x="0" y="-12" width="14" height="14" rx="3.5" fill="#529E73"/>
+          <text x="24" y="0" font-size="14.5" font-weight="700" fill="#10251D">JavaScript</text>
+          <text x="286" y="0" text-anchor="end" font-size="14" fill="#4D695B">5%</text>
+        </g>
       </g>
-      <g class="fade-hold" transform="translate(298 216)" style="animation-delay:0.48s">
-        <rect x="0" y="-12" width="14" height="14" rx="3.5" fill="#82C09B"/>
-        <text x="24" y="0" font-size="14.5" font-weight="700" fill="#10251D">HTML</text>
-        <text x="286" y="0" text-anchor="end" font-size="14" fill="#4D695B">2%</text>
+      <g transform="translate(298 216)">
+        <g class="fade-hold" style="animation-delay:0.48s">
+          <rect x="0" y="-12" width="14" height="14" rx="3.5" fill="#82C09B"/>
+          <text x="24" y="0" font-size="14.5" font-weight="700" fill="#10251D">HTML</text>
+          <text x="286" y="0" text-anchor="end" font-size="14" fill="#4D695B">2%</text>
+        </g>
       </g>
-      <g class="fade-hold" transform="translate(298 250)" style="animation-delay:0.58s">
-        <rect x="0" y="-12" width="14" height="14" rx="3.5" fill="#B2D7C0"/>
-        <text x="24" y="0" font-size="14.5" font-weight="700" fill="#10251D">Dart</text>
-        <text x="286" y="0" text-anchor="end" font-size="14" fill="#4D695B">1%</text>
+      <g transform="translate(298 250)">
+        <g class="fade-hold" style="animation-delay:0.58s">
+          <rect x="0" y="-12" width="14" height="14" rx="3.5" fill="#B2D7C0"/>
+          <text x="24" y="0" font-size="14.5" font-weight="700" fill="#10251D">Dart</text>
+          <text x="286" y="0" text-anchor="end" font-size="14" fill="#4D695B">1%</text>
+        </g>
       </g>
-      <g class="fade-hold" transform="translate(298 284)" style="animation-delay:0.68s">
-        <rect x="0" y="-12" width="14" height="14" rx="3.5" fill="#3D6B66"/>
-        <text x="24" y="0" font-size="14.5" font-weight="700" fill="#10251D">Other</text>
-        <text x="286" y="0" text-anchor="end" font-size="14" fill="#4D695B">4%</text>
+      <g transform="translate(298 284)">
+        <g class="fade-hold" style="animation-delay:0.68s">
+          <rect x="0" y="-12" width="14" height="14" rx="3.5" fill="#3D6B66"/>
+          <text x="24" y="0" font-size="14.5" font-weight="700" fill="#10251D">Other</text>
+          <text x="286" y="0" text-anchor="end" font-size="14" fill="#4D695B">4%</text>
+        </g>
       </g>
     <text x="44" y="322" font-size="11.5" fill="#4D695B">Each square = 1% of public repos</text>
   
