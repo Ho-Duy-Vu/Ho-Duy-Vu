@@ -950,8 +950,26 @@ async function renderFooter(config, theme) {
   });
 }
 
-function pictureTag(cardBase, alt, widthAttr) {
-  return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${cardBase}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${cardBase}-light.svg"><img alt="${escapeXml(alt)}" src="profile/cards/${cardBase}-light.svg" width="${widthAttr}"></picture>`;
+function withGhHash(url, mode) {
+  const frag = mode === 'dark' ? '#gh-dark-mode-only' : '#gh-light-mode-only';
+  const raw = String(url || '');
+  if (raw.startsWith('mailto:')) {
+    return `${raw}${raw.includes('?') ? '&' : '?'}x=${frag}`;
+  }
+  const base = raw.split('#')[0];
+  return `${base}${frag}`;
+}
+
+function themedImg(cardBase, alt, widthAttr) {
+  const escapedAlt = escapeXml(alt);
+  return `<img alt="${escapedAlt}" src="profile/cards/${cardBase}-dark.svg#gh-dark-mode-only" width="${widthAttr}"><img alt="${escapedAlt}" src="profile/cards/${cardBase}-light.svg#gh-light-mode-only" width="${widthAttr}">`;
+}
+
+function themedLink(url, cardBase, alt, widthAttr) {
+  const escapedAlt = escapeXml(alt);
+  const darkHref = escapeXml(withGhHash(url, 'dark'));
+  const lightHref = escapeXml(withGhHash(url, 'light'));
+  return `<a href="${darkHref}"><img alt="${escapedAlt}" src="profile/cards/${cardBase}-dark.svg#gh-dark-mode-only" width="${widthAttr}"></a><a href="${lightHref}"><img alt="${escapedAlt}" src="profile/cards/${cardBase}-light.svg#gh-light-mode-only" width="${widthAttr}"></a>`;
 }
 
 function generateReadme(config, data) {
@@ -961,25 +979,25 @@ function generateReadme(config, data) {
     ? `\n<!-- Note: GitHub metrics cards currently display labeled sample data until GITHUB_TOKEN runs in GitHub Actions. -->\n`
     : '';
 
-  return `<p align="center">${pictureTag('header', `${config.shortName} — ${config.role}`, '100%')}</p>
+  return `<p align="center">${themedImg('header', `${config.shortName} — ${config.role}`, '100%')}</p>
 
-<p align="center">${pictureTag('about', `About ${config.username} as a git log graph`, '100%')}</p>
+<p align="center">${themedImg('about', `About ${config.username} as a git log graph`, '100%')}</p>
 
-<p align="center">${pictureTag('stack', `Tech stack of ${config.username}`, '100%')}</p>
+<p align="center">${themedImg('stack', `Tech stack of ${config.username}`, '100%')}</p>
 
-<p align="center">${pictureTag('stats', `Public GitHub statistics for ${config.username}`, '48.5%')}&nbsp;${pictureTag('languages', `Language breakdown of public repositories for ${config.username}`, '48.5%')}</p>
+<p align="center">${themedImg('stats', `Public GitHub statistics for ${config.username}`, '48.5%')}&nbsp;${themedImg('languages', `Language breakdown of public repositories for ${config.username}`, '48.5%')}</p>
 
-<p align="center">${pictureTag('streak', `Contribution graph and streak for ${config.username}`, '100%')}</p>
+<p align="center">${themedImg('streak', `Contribution graph and streak for ${config.username}`, '100%')}</p>
 
-<p align="center">${pictureTag('projects-heading', 'Selected projects heading', '100%')}</p>
+<p align="center">${themedImg('projects-heading', 'Selected projects heading', '100%')}</p>
 
-<p align="center"><a href="${p[0].url}">${pictureTag('project-1', `${p[0].name}: ${p[0].description}`, '48.5%')}</a>&nbsp;<a href="${p[1].url}">${pictureTag('project-2', `${p[1].name}: ${p[1].description}`, '48.5%')}</a></p>
+<p align="center">${themedLink(p[0].url, 'project-1', `${p[0].name}: ${p[0].description}`, '48.5%')}&nbsp;${themedLink(p[1].url, 'project-2', `${p[1].name}: ${p[1].description}`, '48.5%')}</p>
 
-<p align="center"><a href="${p[2].url}">${pictureTag('project-3', `${p[2].name}: ${p[2].description}`, '48.5%')}</a>&nbsp;<a href="${p[3].url}">${pictureTag('project-4', `${p[3].name}: ${p[3].description}`, '48.5%')}</a></p>
+<p align="center">${themedLink(p[2].url, 'project-3', `${p[2].name}: ${p[2].description}`, '48.5%')}&nbsp;${themedLink(p[3].url, 'project-4', `${p[3].name}: ${p[3].description}`, '48.5%')}</p>
 
-<p align="center"><a href="${l[0].url}">${pictureTag('link-1', `${l[0].label}: ${l[0].value}`, '23.5%')}</a>&nbsp;<a href="${l[1].url}">${pictureTag('link-2', `${l[1].label}: ${l[1].value}`, '23.5%')}</a>&nbsp;<a href="${l[2].url}">${pictureTag('link-3', `${l[2].label}: ${l[2].value}`, '23.5%')}</a>&nbsp;<a href="${l[3].url}">${pictureTag('link-4', `${l[3].label}: ${l[3].value}`, '23.5%')}</a></p>
+<p align="center">${themedLink(l[0].url, 'link-1', `${l[0].label}: ${l[0].value}`, '23.5%')}&nbsp;${themedLink(l[1].url, 'link-2', `${l[1].label}: ${l[1].value}`, '23.5%')}&nbsp;${themedLink(l[2].url, 'link-3', `${l[2].label}: ${l[2].value}`, '23.5%')}&nbsp;${themedLink(l[3].url, 'link-4', `${l[3].label}: ${l[3].value}`, '23.5%')}</p>
 
-<p align="center">${pictureTag('footer', 'git push origin main — Everything up-to-date', '100%')}</p>${sampleNote}
+<p align="center">${themedImg('footer', 'git push origin main — Everything up-to-date', '100%')}</p>${sampleNote}
 `;
 }
 

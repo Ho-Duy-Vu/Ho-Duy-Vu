@@ -9,12 +9,21 @@ const ROOT = path.resolve(__dirname, '..');
 const PORT = Number(process.env.PORT || 4173);
 
 function buildReadmeHtml(readme, forcedMode) {
-  return readme.replace(
-    /<picture>[\s\S]*?<img alt="([^"]*)" src="(profile\/cards\/[^"]+)-(?:dark|light)\.svg" width="([^"]*)"><\/picture>/g,
-    (_, alt, base, width) => {
-      return `<img alt="${alt}" src="/${base}-${forcedMode}.svg" style="width:${width};max-width:100%;height:auto;vertical-align:top;display:inline-block;" />`;
-    }
-  );
+  const dropFrag = forcedMode === 'dark' ? '#gh-light-mode-only' : '#gh-dark-mode-only';
+  const keepFrag = forcedMode === 'dark' ? '#gh-dark-mode-only' : '#gh-light-mode-only';
+  // Remove linked cards for the opposite theme, then standalone images for the opposite theme
+  let out = readme
+    .replace(new RegExp(`<a\\s+href="[^"]*${dropFrag}">[\\s\\S]*?<\\/a>`, 'g'), '')
+    .replace(new RegExp(`<img\\s+[^>]*src="[^"]*${dropFrag}"[^>]*>`, 'g'), '');
+  // Strip remaining GitHub theme fragments and rewrite image src to absolute local path
+  out = out
+    .replace(new RegExp(keepFrag, 'g'), '')
+    .replace(
+      /<img\s+alt="([^"]*)"\s+src="(profile\/cards\/[^"]+\.svg)"\s+width="([^"]*)">/g,
+      (_, alt, src, width) =>
+        `<img alt="${alt}" src="/${src}" style="width:${width};max-width:100%;height:auto;vertical-align:top;display:inline-block;" />`
+    );
+  return out;
 }
 
 async function renderPage() {

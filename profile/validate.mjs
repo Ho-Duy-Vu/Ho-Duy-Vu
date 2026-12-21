@@ -75,17 +75,24 @@ async function main() {
   const sizes = [];
 
   for (const base of bases) {
-    // Check README references both dark & light source + non-empty alt
-    const darkRef = `profile/cards/${base}-dark.svg`;
-    const lightRef = `profile/cards/${base}-light.svg`;
-    if (!readme.includes(`media="(prefers-color-scheme: dark)" srcset="${darkRef}"`)) {
-      errors.push(`README.md: missing dark <source> for ${base}`);
+    // Check README references both GitHub theme fragments (#gh-dark-mode-only / #gh-light-mode-only) + non-empty alt
+    const darkRef = `profile/cards/${base}-dark.svg#gh-dark-mode-only`;
+    const lightRef = `profile/cards/${base}-light.svg#gh-light-mode-only`;
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (!new RegExp(`<img\\s+alt="[^"]+"\\s+src="${esc(darkRef)}"`).test(readme)) {
+      errors.push(`README.md: missing dark themed <img> with non-empty alt for ${base}`);
     }
-    if (!readme.includes(`media="(prefers-color-scheme: light)" srcset="${lightRef}"`)) {
-      errors.push(`README.md: missing light <source> for ${base}`);
+    if (!new RegExp(`<img\\s+alt="[^"]+"\\s+src="${esc(lightRef)}"`).test(readme)) {
+      errors.push(`README.md: missing light themed <img> with non-empty alt for ${base}`);
     }
-    if (!new RegExp(`alt="[^"]+"\\s+src="${lightRef.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(readme)) {
-      errors.push(`README.md: missing non-empty alt attribute with light fallback for ${base}`);
+    const isLinked = base.startsWith('project-') || base.startsWith('link-');
+    if (isLinked) {
+      if (!new RegExp(`<a\\s+href="[^"]*#gh-dark-mode-only"><img\\s+alt="[^"]+"\\s+src="${esc(darkRef)}"`).test(readme)) {
+        errors.push(`README.md: missing #gh-dark-mode-only on <a href> for ${base}`);
+      }
+      if (!new RegExp(`<a\\s+href="[^"]*#gh-light-mode-only"><img\\s+alt="[^"]+"\\s+src="${esc(lightRef)}"`).test(readme)) {
+        errors.push(`README.md: missing #gh-light-mode-only on <a href> for ${base}`);
+      }
     }
 
     for (const mode of ['light', 'dark']) {
