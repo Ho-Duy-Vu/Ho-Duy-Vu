@@ -82,8 +82,8 @@
       <text x="0" y="26" font-size="23" font-weight="700" fill="#F2F0E8">119</text>
 
       <text x="0" y="60" font-size="11.5" font-weight="700" fill="#9BB3A3">CURRENT STREAK</text>
-      <text x="0" y="83" font-size="18" font-weight="700" fill="#A5C6AE">2 days</text>
-      <text x="0" y="100" font-size="11.5" fill="#9BB3A3">Dec 20, 2026 – Dec 21, 2026</text>
+      <text x="0" y="83" font-size="18" font-weight="700" fill="#A5C6AE">0 days</text>
+      <text x="0" y="100" font-size="11.5" fill="#9BB3A3">No active streak</text>
 
       <text x="0" y="124" font-size="11.5" font-weight="700" fill="#9BB3A3">LONGEST STREAK</text>
       <text x="0" y="147" font-size="18" font-weight="700" fill="#A5C6AE">4 days</text>
